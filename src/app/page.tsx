@@ -292,14 +292,14 @@ export default function Home() {
   <div className="absolute bottom-10 h-[460px] w-[330px] rotate-[-9deg] rounded-[55px] border border-cyan-400/80 bg-gradient-to-br from-blue-500/50 to-blue-900/20 shadow-[0_0_70px_rgba(37,99,235,0.5)] md:h-[540px] md:w-[390px]" />
 
   {/* TRANSPARENT PORTRAIT */}
-  <div className="relative z-10 h-[600px] w-full max-w-[560px]">
+<div className="relative z-10 mx-auto h-[380px] w-full max-w-[320px] sm:h-[480px] sm:max-w-[420px] lg:h-[600px] lg:max-w-[560px]">
   <Image
     src="/aadarsh.png"
     alt="Aadarsh Shukla"
     fill
     priority
-    sizes="(max-width: 768px) 100vw, 50vw"
-    className="object-contain object-bottom scale-123"
+    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 560px"
+    className="object-contain object-bottom scale-100 sm:scale-105 lg:scale-[1.23]"
   />
 </div>
 </motion.div>
