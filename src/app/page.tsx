@@ -745,7 +745,15 @@ function SocialLink({
 }
 
 /* SECTION HEADING */
-function SectionHeading({ title }: { title: string }) {
+function SectionHeading({
+  title,
+  eyebrow,
+  description,
+}: {
+  title: string;
+  eyebrow?: string;
+  description?: string;
+}) {
   return (
     <h2 className="text-4xl font-extrabold md:text-5xl">
       {title}
