@@ -3,7 +3,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
-
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { FileText } from "lucide-react";
 import {
   ArrowRight,
   Download,
@@ -91,217 +93,271 @@ const projects = [
 ];
 
 export default function Home() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+const navItems = [
+  { name: "Home", href: "#home" },
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Education", href: "#education" },
+  { name: "Contact", href: "#contact" },
+];
   return (
     <main className="min-h-screen overflow-hidden bg-[#030914] text-white">
 
       {/* NAVBAR */}
-      <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#030914]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1500px] items-center justify-between px-6 py-4 lg:px-12">
+<nav className="sticky top-0 z-50 px-4 py-4 sm:px-6">
+<div className="mx-auto flex max-w-[1500px] items-center justify-between rounded-full border border-white/15 bg-[#080f20]/90 px-5 py-3 shadow-[0_0_30px_rgba(0,0,0,0.25)] backdrop-blur-2xl sm:px-8 sm:py-4 lg:px-10">
+    {/* LOGO */}
+    <a href="#home" className="flex items-center">
+  <span className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+    Aadarsh Shukla
+  </span>
+  <span className="ml-2 h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,1)]" />
+</a>
 
-          <a href="#home" className="flex items-center gap-3">
-            <span className="bg-gradient-to-br from-cyan-300 to-blue-600 bg-clip-text text-4xl font-black text-transparent">
-              A
-            </span>
+    {/* DESKTOP NAVIGATION */}
+    <div className="hidden items-center gap-8 text-[15px] font-medium text-gray-300 lg:flex">
+      {navItems.map((item) => (
+        <a
+          key={item.name}
+          href={item.href}
+          className="transition duration-300 hover:text-blue-400"
+        >
+          {item.name}
+        </a>
+      ))}
+    </div>
 
-            <span className="text-xl font-bold">
-              Aadarsh Shukla
-            </span>
-          </a>
+    {/* RIGHT ACTIONS */}
+    <div className="flex items-center gap-2">
 
-          <div className="hidden items-center gap-8 text-[15px] font-medium text-gray-300 lg:flex">
-            {[
-              "Home",
-              "About",
-              "Skills",
-              "Projects",
-              "Experience",
-              "Education",
-              "Contact",
-            ].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="transition duration-300 hover:text-blue-400"
-              >
-                {item}
-              </a>
-            ))}
-          </div>
+      {/* MOBILE RESUME */}
+      <a
+        href="/resume.pdf"
+        download
+        className="flex items-center gap-2 rounded-xl border border-blue-400/50 px-3 py-2.5 text-xs font-semibold text-cyan-300 md:hidden"
+      >
+        <Download size={16} />
+        Resume
+      </a>
 
+      {/* DESKTOP RESUME */}
+      <a
+        href="/resume.pdf"
+        download
+        className="hidden items-center gap-3 rounded-2xl border border-blue-400/60 px-5 py-3 font-semibold shadow-[0_0_20px_rgba(37,99,235,0.2)] transition hover:bg-blue-600/20 md:flex"
+      >
+        <Download size={18} />
+        Download Resume
+      </a>
+
+      {/* HAMBURGER */}
+      <button
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+        aria-label="Toggle navigation menu"
+        aria-expanded={isMenuOpen}
+        className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-400/40 bg-blue-500/10 text-cyan-300 lg:hidden"
+      >
+        {isMenuOpen ? <X size={25} /> : <Menu size={25} />}
+      </button>
+
+    </div>
+  </div>
+
+  {/* MOBILE MENU */}
+  {isMenuOpen && (
+    <div className="absolute right-5 top-[calc(100%+10px)] z-50 w-64 overflow-hidden rounded-2xl border border-blue-400/30 bg-[#081426]/95 p-3 shadow-[0_0_40px_rgba(37,99,235,0.2)] backdrop-blur-2xl lg:hidden">
+
+      <div className="mb-3 border-b border-white/10 px-3 py-3">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+          Navigation
+        </p>
+        <p className="mt-1 text-sm text-gray-400">
+          Explore my portfolio
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-1">
+        {navItems.map((item, index) => (
           <a
-            href="/resume.pdf"
-            download
-            className="hidden items-center gap-3 rounded-2xl border border-blue-400/60 px-5 py-3 font-semibold shadow-[0_0_20px_rgba(37,99,235,0.2)] transition hover:bg-blue-600/20 md:flex"
+            key={item.name}
+            href={item.href}
+            onClick={() => setIsMenuOpen(false)}
+            className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-gray-300 transition hover:bg-blue-500/15 hover:text-cyan-300"
           >
-            <Download size={18} />
-            Download Resume
+            <span>{item.name}</span>
+            <span className="text-xs text-gray-600">
+              0{index + 1}
+            </span>
           </a>
+        ))}
+      </div>
 
-        </div>
-      </nav>
+    </div>
+  )}
+
+</nav>
 
       {/* HERO SECTION */}
-      <section
-        id="home"
-        className="relative mx-auto grid min-h-[720px] max-w-[1500px] items-center gap-8 px-6 pt-16 lg:grid-cols-[1.3fr_0.6fr] lg:px-12 lg:pt-8"
+<section
+  id="home"
+  className="relative mx-auto grid min-h-0 max-w-[1500px] items-center gap-8 px-5 py-5 sm:px-6 sm:py-16 lg:min-h-[720px] lg:grid-cols-[1.3fr_0.6fr] lg:gap-8 lg:px-12 lg:py-8"
+>
+  {/* BACKGROUND GLOW */}
+  <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-600/10 blur-[130px]" />
+  <div className="pointer-events-none absolute right-0 top-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
+
+  {/* LEFT CONTENT */}
+  <motion.div
+    initial={{ opacity: 0, x: -40 }}
+    animate={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.8 }}
+    className="relative z-10 pb-8 lg:pb-16"
+  >
+    {/* AVAILABILITY */}
+    <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/5 px-4 py-2 text-xs font-medium text-emerald-300 sm:mb-7 sm:gap-3 sm:py-2.5 sm:text-sm">
+      <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-400" />
+      Available for Opportunities
+    </div>
+
+    {/* HEADING */}
+    <h1 className="text-[42px] font-extrabold leading-[1.12] tracking-tight sm:text-6xl xl:text-[76px]">
+      Hi, I'm{" "}
+      <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-blue-600 bg-clip-text text-transparent">
+        Aadarsh Shukla
+      </span>
+    </h1>
+
+    {/* DESIGNATION */}
+    <h2 className="mt-5 text-lg font-bold leading-snug sm:mt-6 sm:text-2xl md:text-3xl">
+      AI/ML Engineer
+      <span className="text-blue-500"> | </span>
+      Co-Founder & CTO
+      <span className="text-blue-400">   @ CoreBase</span>
+    </h2>
+
+    {/* TAGLINE */}
+    <div className="mt-6 border-l-4 border-blue-500 pl-4 sm:mt-7 sm:pl-5">
+      <p className="text-base italic leading-relaxed text-gray-300 sm:text-xl md:text-2xl">
+        Building Intelligent AI Solutions & Scalable Products.
+      </p>
+    </div>
+
+    {/* DESCRIPTION */}
+    <p className="mt-5 max-w-3xl text-sm leading-7 text-gray-400 sm:mt-6 sm:text-base sm:leading-8 md:text-lg">
+      I build AI-powered applications, intelligent agents,
+      machine learning solutions and scalable software
+      products that solve real business problems.
+    </p>
+
+    {/* BUTTONS AND SOCIAL */}
+    <div className="mt-7 flex flex-col items-stretch gap-4 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
+
+      {/* PRIMARY BUTTON */}
+      <a
+        href="#projects"
+        className="group flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-700 px-6 py-4 text-sm font-bold shadow-[0_0_30px_rgba(37,99,235,0.4)] transition hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(37,99,235,0.6)] sm:px-7 sm:text-base"
       >
+        <Rocket size={19} />
+        Explore My Work
+        <ArrowRight
+          size={19}
+          className="transition group-hover:translate-x-1"
+        />
+      </a>
 
-        {/* BACKGROUND GLOW */}
-        <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-600/10 blur-[130px]" />
-        <div className="pointer-events-none absolute right-0 top-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
+      {/* RESUME BUTTON */}
+      <a
+        href="/resume.pdf"
+        download
+        className="flex items-center justify-center gap-3 rounded-2xl border border-gray-500 px-6 py-4 text-sm font-semibold transition hover:border-blue-400 hover:bg-blue-500/10 sm:text-base"
+      >
+        <Download size={19} />
+        Download Resume
+      </a>
 
-        {/* LEFT CONTENT */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="relative z-10 pb-16"
+      {/* SOCIAL LINKS */}
+      <div className="flex items-center justify-center gap-3 sm:justify-start">
+        <SocialLink
+          href="https://www.linkedin.com/in/aadarsh-shukla-803147370/"
+          icon={<FaLinkedin />}
+          label="LinkedIn"
+        />
+
+        <SocialLink
+          href="https://github.com/Aadarshshukla18"
+          icon={<FaGithub />}
+          label="GitHub"
+        />
+
+        <SocialLink
+          href="https://www.youtube.com/channel/UCbFoVX02bxUI6_dSBTuM2Jg"
+          icon={<FaYoutube />}
+          label="YouTube"
+        />
+
+        <SocialLink
+          href="https://www.instagram.com/thealbabyte/"
+          icon={<FaInstagram />}
+          label="Instagram"
+        />
+      </div>
+    </div>
+
+    {/* STATS */}
+    <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-7 sm:mt-14 sm:grid-cols-4 sm:gap-y-8">
+      {stats.map((stat, index) => (
+        <div
+          key={stat.label}
+          className={`flex flex-col border-white/10 pl-3 first:pl-0 sm:border-r sm:pl-4 ${
+            index === stats.length - 1 ? "sm:border-r-0" : ""
+          }`}
         >
-
-          {/* AVAILABILITY */}
-          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-emerald-400/40 bg-emerald-400/5 px-4 py-2.5 text-sm font-medium text-emerald-300">
-            <span className="h-3 w-3 animate-pulse rounded-full bg-emerald-400" />
-            Available for Opportunities
-          </div>
-
-          {/* HEADING */}
-          <h1 className="text-5xl font-extrabold leading-tight tracking-tight sm:text-6xl xl:text-[76px]">
-            Hi, I'm{" "}
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-blue-600 bg-clip-text text-transparent">
-              Aadarsh Shukla
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span className="text-blue-500">
+              {stat.icon}
             </span>
-          </h1>
 
-          {/* DESIGNATION */}
-          <h2 className="mt-6 text-2xl font-bold leading-snug md:text-3xl">
-            AI/ML Engineer
-            <span className="text-blue-500"> | </span>
-            Co-Founder & CTO
-            <span className="text-blue-400"> @ CoreBase</span>
-          </h2>
-
-          {/* TAGLINE */}
-          <div className="mt-7 border-l-4 border-blue-500 pl-5">
-            <p className="text-xl italic text-gray-300 md:text-2xl">
-              Building Intelligent AI Solutions & Scalable Products.
-            </p>
+            <strong className="text-2xl font-bold sm:text-3xl">
+              {stat.number}
+            </strong>
           </div>
 
-          {/* DESCRIPTION */}
-          <p className="mt-6 max-w-3xl text-base leading-8 text-gray-400 md:text-lg">
-            I build AI-powered applications, intelligent agents,
-            machine learning solutions and scalable software
-            products that solve real business problems.
-          </p>
-
-          {/* BUTTONS AND SOCIAL */}
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-
-            <a
-              href="#projects"
-              className="group flex items-center gap-3 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-700 px-7 py-4 font-bold shadow-[0_0_30px_rgba(37,99,235,0.4)] transition hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(37,99,235,0.6)]"
-            >
-              <Rocket size={19} />
-              Explore My Work
-              <ArrowRight
-                size={19}
-                className="transition group-hover:translate-x-1"
-              />
-            </a>
-
-            <a
-              href="/resume.pdf"
-              download
-              className="flex items-center gap-3 rounded-2xl border border-gray-500 px-6 py-4 font-semibold transition hover:border-blue-400 hover:bg-blue-500/10"
-            >
-              <Download size={19} />
-              Download Resume
-            </a>
-
-            <div className="flex items-center gap-3">
-
-              <SocialLink
-                href="https://www.linkedin.com/in/aadarsh-shukla-803147370/"
-                icon={<FaLinkedin />}
-                label="LinkedIn"
-              />
-
-              <SocialLink
-                href="https://github.com/Aadarshshukla18"
-                icon={<FaGithub />}
-                label="GitHub"
-              />
-
-              <SocialLink
-                href="https://www.youtube.com/channel/UCbFoVX02bxUI6_dSBTuM2Jg"
-                icon={<FaYoutube />}
-                label="YouTube"
-              />
-
-              <SocialLink
-                href="https://www.instagram.com/thealbabyte/"
-                icon={<FaInstagram />}
-                label="Instagram"
-              />
-
-            </div>
-
-          </div>
-
-          {/* STATS */}
-          <div className="mt-14 grid grid-cols-2 gap-y-8 sm:grid-cols-4">
-
-            {stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className={`flex flex-col border-white/10 pl-4 first:pl-0 sm:border-r ${
-                  index === stats.length - 1 ? "sm:border-r-0" : ""
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className="text-blue-500">
-                    {stat.icon}
-                  </span>
-
-                  <strong className="text-3xl font-bold">
-                    {stat.number}
-                  </strong>
-                </div>
-
-                <span className="mt-2 text-sm text-gray-400">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-
-          </div>
-
-        </motion.div>
+          <span className="mt-2 text-xs text-gray-400 sm:text-sm">
+            {stat.label}
+          </span>
+        </div>
+      ))}
+    </div>
+  </motion.div> 
 
         {/* RIGHT PROFILE IMAGE */}
 <motion.div
   initial={{ opacity: 0, x: 50 }}
   animate={{ opacity: 1, x: 0 }}
   transition={{ duration: 1, delay: 0.2 }}
-  className="relative flex min-h-[540px] items-end justify-center"
+  className="relative flex min-h-[390px] items-end justify-center sm:min-h-[500px] lg:min-h-[560px]"
 >
   {/* BLUE GLOW */}
-  <div className="absolute bottom-10 h-[400px] w-[400px] rounded-full bg-blue-600/40 blur-[120px]" />
+  <div className="absolute bottom-8 h-[280px] w-[280px] rounded-full bg-blue-600/40 blur-[90px] sm:h-[380px] sm:w-[380px] lg:h-[420px] lg:w-[420px]" />
 
-  {/* TILTED GLASS FRAME */}
-  <div className="absolute bottom-10 h-[460px] w-[330px] rotate-[-9deg] rounded-[55px] border border-cyan-400/80 bg-gradient-to-br from-blue-500/50 to-blue-900/20 shadow-[0_0_70px_rgba(37,99,235,0.5)] md:h-[540px] md:w-[390px]" />
+  {/* GLASS FRAME */}
+  <div className="absolute bottom-8 h-[340px] w-[250px] rotate-[-7deg] rounded-[35px] border border-cyan-400/70 bg-gradient-to-br from-blue-500/40 to-blue-900/20 shadow-[0_0_50px_rgba(37,99,235,0.4)] sm:h-[440px] sm:w-[330px] sm:rounded-[45px] lg:h-[520px] lg:w-[380px]" />
 
-  {/* TRANSPARENT PORTRAIT */}
-<div className="relative z-10 mx-auto h-[340px] w-full max-w-[300px] sm:h-[480px] sm:max-w-[420px] lg:h-[600px] lg:max-w-[560px]">
-  <Image
-    src="/aadarsh.png"
-    alt="Aadarsh Shukla"
-    fill
-    priority
-    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 560px"
-    className="object-contain object-bottom scale-[1.12] sm:scale-105 lg:scale-[1.23]"
-  />
-</div>
+  {/* PROFILE IMAGE CARD */}
+  <div className="relative z-10 mx-auto h-[360px] w-full max-w-[270px] overflow-hidden rounded-[30px] border border-cyan-400/20 bg-gradient-to-b from-blue-900/30 to-[#06101f] sm:h-[480px] sm:max-w-[350px] lg:h-[560px] lg:max-w-[440px]">
+    <Image
+      src="/aadarsh.png"
+      alt="Aadarsh Shukla"
+      fill
+      priority
+      sizes="(max-width: 640px) 270px, (max-width: 1024px) 350px, 440px"
+      className="object-contain object-bottom"
+    />
+  </div>
 </motion.div>
 
         {/* BOTTOM LIGHT */}
@@ -310,33 +366,42 @@ export default function Home() {
       </section>
 
       {/* TECHNOLOGY BAR */}
-      <section
-        id="tech-stack"
-        className="border-b border-white/10 bg-[#06101f]/70 py-8"
-      >
-        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-center gap-4 px-6 lg:justify-between lg:px-12">
+<section
+  id="tech-stack"
+  className="border-b border-white/10 bg-[#06101f]/70 py-10 sm:py-8"
+>
+  <div className="mx-auto max-w-[1500px] px-5 lg:px-12">
 
-          <h3 className="flex items-center gap-3 text-xl font-bold">
-            <Code2 className="text-blue-500" />
-            Tech I Work With
-          </h3>
+    {/* Heading */}
+    <h3 className="mb-6 flex items-center justify-center gap-3 text-lg font-bold sm:text-xl lg:mb-0 lg:justify-start">
+      <Code2 className="text-blue-500" size={22} />
+      Tech I Work With
+    </h3>
 
-          {technologies.map((tech) => (
-            <div
-              key={tech.name}
-              className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-semibold text-gray-200 transition hover:-translate-y-1 hover:border-blue-500 hover:bg-blue-500/10"
-            >
-              <span className="text-xl text-blue-400">
-                {tech.icon}
-              </span>
+    {/* Technology Cards */}
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-6 lg:flex lg:flex-wrap lg:justify-between lg:gap-4">
 
-              {tech.name}
-            </div>
-          ))}
+      {technologies.map((tech) => (
+        <div
+          key={tech.name}
+className={`flex min-h-[65px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-3 text-sm font-semibold text-gray-200 transition hover:-translate-y-1 hover:border-blue-500 hover:bg-blue-500/10 sm:gap-3 sm:text-base ${
+  tech.name === "+ More"
+    ? "col-span-2 mx-auto w-full max-w-[240px] lg:col-span-1 lg:mx-0 lg:max-w-none"
+    : ""
+}`}        >
+          <span className="text-lg text-blue-400 sm:text-xl">
+            {tech.icon}
+          </span>
 
+          <span className="text-center">
+            {tech.name}
+          </span>
         </div>
-      </section>
+      ))}
 
+    </div>
+  </div>
+</section>
       {/* ABOUT SECTION */}
 <section
   id="about"
@@ -457,11 +522,11 @@ export default function Home() {
     />
 
     <SkillCard
-      icon={<BrainCircuit size={30} />}
-      title="Machine Learning"
-      description="Building predictive models and intelligent systems."
-      skills={["Scikit-learn", "XGBoost", "Feature Engineering", "Model Evaluation"]}
-    />
+  icon={<Brain size={30} />}
+  title="Machine Learning"
+  description="Building predictive models and intelligent systems."
+  skills={["Scikit-learn", "XGBoost", "Feature Engineering", "Model Evaluation"]}
+/>
 
     <SkillCard
       icon={<Database size={30} />}
