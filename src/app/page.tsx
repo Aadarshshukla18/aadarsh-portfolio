@@ -1,69 +1,875 @@
+"use client";
+
 import Image from "next/image";
+import type { ReactNode } from "react";
+import { motion } from "motion/react";
+
+import {
+  ArrowRight,
+  Download,
+  Rocket,
+  BriefcaseBusiness,
+  Code2,
+  Users,
+  Layers,
+  Brain,
+  Zap,
+  BrainCircuit,
+  Database,
+  Sparkles,
+  BarChart3,
+  Wrench,
+  ExternalLink, 
+} from "lucide-react";
+
+import {
+  FaGithub,
+  FaLinkedin,
+  FaInstagram,
+  FaYoutube,
+} from "react-icons/fa";
+
+const technologies = [
+  { name: "Python", icon: "🐍" },
+  { name: "ML / DL", icon: "🧠" },
+  { name: "LLMs & RAG", icon: "◈" },
+  { name: "Next.js", icon: "▲" },
+  { name: "LangGraph", icon: "⌘" },
+  { name: "Supabase", icon: "⚡" },
+  { name: "+ More", icon: "+" },
+];
+
+const stats = [
+  { icon: <Rocket />, number: "8+", label: "Projects" },
+  { icon: <BriefcaseBusiness />, number: "2+", label: "Jobs" },
+  { icon: <Code2 />, number: "2+", label: "Product (CoreBase, CoreX AI)" },
+  { icon: <Users />, number: "1L+", label: "Content Views" },
+];
+const projects = [
+  {
+    title: "CoreX AI",
+    category: "Generative AI",
+    description: "An AI-powered assistant built using LLMs and agent-based workflows.",
+    tech: ["Python", "LangChain", "LLMs", "AI Agents"],
+    github: "https://github.com/Aadarshshukla18/CoreX-AI-",
+  },
+  {
+    title: "Movie Entity Extraction",
+    category: "NLP",
+    description: "An LLM-powered application for extracting entities from movie-related text.",
+    tech: ["Python", "LangChain", "Mistral"],
+    github: "https://github.com/Aadarshshukla18/movie-entity-extraction-llm",
+  },
+  {
+    title: "AI Resume Screening System",
+    category: "Machine Learning",
+    description: "An intelligent resume screening system using semantic similarity and machine learning.",
+    tech: ["Python", "Sentence-BERT", "XGBoost", "Streamlit"],
+    github: "https://github.com/Aadarshshukla18/AI-Resume-Screening-System",
+  },
+  {
+    title: "Breast Cancer Classification",
+    category: "ML & Deep Learning",
+    description: "A classification project using machine learning and deep learning techniques.",
+    tech: ["Python", "Scikit-learn", "Deep Learning"],
+    github: "https://github.com/Aadarshshukla18/Breast-Cancer-Classification-Project-using-ML-and-DL",
+  },
+  {
+    title: "Real-Time Face Recognition",
+    category: "Computer Vision",
+    description: "A real-time face recognition application using computer vision.",
+    tech: ["Python", "OpenCV"],
+    github: "https://github.com/Aadarshshukla18/Real-Time_Face_Recognition_System",
+  },
+  {
+    title: "Email Spam Detection",
+    category: "Machine Learning",
+    description: "A machine learning project to classify emails as spam or legitimate.",
+    tech: ["Python", "NLP", "Machine Learning"],
+    github: "https://github.com/Aadarshshukla18/Email-Spam-Detection-with-machine-learning",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="min-h-screen overflow-hidden bg-[#030914] text-white">
+
+      {/* NAVBAR */}
+      <nav className="sticky top-0 z-50 border-b border-white/10 bg-[#030914]/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-[1500px] items-center justify-between px-6 py-4 lg:px-12">
+
+          <a href="#home" className="flex items-center gap-3">
+            <span className="bg-gradient-to-br from-cyan-300 to-blue-600 bg-clip-text text-4xl font-black text-transparent">
+              A
+            </span>
+
+            <span className="text-xl font-bold">
+              Aadarsh Shukla
+            </span>
+          </a>
+
+          <div className="hidden items-center gap-8 text-[15px] font-medium text-gray-300 lg:flex">
+            {[
+              "Home",
+              "About",
+              "Skills",
+              "Projects",
+              "Experience",
+              "Education",
+              "Contact",
+            ].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="transition duration-300 hover:text-blue-400"
+              >
+                {item}
+              </a>
+            ))}
+          </div>
+
+          <a
+            href="/resume.pdf"
+            download
+            className="hidden items-center gap-3 rounded-2xl border border-blue-400/60 px-5 py-3 font-semibold shadow-[0_0_20px_rgba(37,99,235,0.2)] transition hover:bg-blue-600/20 md:flex"
+          >
+            <Download size={18} />
+            Download Resume
+          </a>
+
+        </div>
+      </nav>
+
+      {/* HERO SECTION */}
+      <section
+        id="home"
+        className="relative mx-auto grid min-h-[720px] max-w-[1500px] items-center gap-8 px-6 pt-16 lg:grid-cols-[1.3fr_0.6fr] lg:px-12 lg:pt-8"
+      >
+
+        {/* BACKGROUND GLOW */}
+        <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-600/10 blur-[130px]" />
+        <div className="pointer-events-none absolute right-0 top-20 h-96 w-96 rounded-full bg-cyan-500/10 blur-[130px]" />
+
+        {/* LEFT CONTENT */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="relative z-10 pb-16"
+        >
+
+          {/* AVAILABILITY */}
+          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-emerald-400/40 bg-emerald-400/5 px-4 py-2.5 text-sm font-medium text-emerald-300">
+            <span className="h-3 w-3 animate-pulse rounded-full bg-emerald-400" />
+            Available for Opportunities
+          </div>
+
+          {/* HEADING */}
+          <h1 className="text-5xl font-extrabold leading-tight tracking-tight sm:text-6xl xl:text-[76px]">
+            Hi, I'm{" "}
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-blue-600 bg-clip-text text-transparent">
+              Aadarsh Shukla
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          {/* DESIGNATION */}
+          <h2 className="mt-6 text-2xl font-bold leading-snug md:text-3xl">
+            AI/ML Engineer
+            <span className="text-blue-500"> | </span>
+            Co-Founder & CTO
+            <span className="text-blue-400"> @ CoreBase</span>
+          </h2>
+
+          {/* TAGLINE */}
+          <div className="mt-7 border-l-4 border-blue-500 pl-5">
+            <p className="text-xl italic text-gray-300 md:text-2xl">
+              Building Intelligent AI Solutions & Scalable Products.
+            </p>
+          </div>
+
+          {/* DESCRIPTION */}
+          <p className="mt-6 max-w-3xl text-base leading-8 text-gray-400 md:text-lg">
+            I build AI-powered applications, intelligent agents,
+            machine learning solutions and scalable software
+            products that solve real business problems.
           </p>
+
+          {/* BUTTONS AND SOCIAL */}
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+
+            <a
+              href="#projects"
+              className="group flex items-center gap-3 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-700 px-7 py-4 font-bold shadow-[0_0_30px_rgba(37,99,235,0.4)] transition hover:-translate-y-1 hover:shadow-[0_0_40px_rgba(37,99,235,0.6)]"
+            >
+              <Rocket size={19} />
+              Explore My Work
+              <ArrowRight
+                size={19}
+                className="transition group-hover:translate-x-1"
+              />
+            </a>
+
+            <a
+              href="/resume.pdf"
+              download
+              className="flex items-center gap-3 rounded-2xl border border-gray-500 px-6 py-4 font-semibold transition hover:border-blue-400 hover:bg-blue-500/10"
+            >
+              <Download size={19} />
+              Download Resume
+            </a>
+
+            <div className="flex items-center gap-3">
+
+              <SocialLink
+                href="https://www.linkedin.com/in/aadarsh-shukla-803147370/"
+                icon={<FaLinkedin />}
+                label="LinkedIn"
+              />
+
+              <SocialLink
+                href="https://github.com/Aadarshshukla18"
+                icon={<FaGithub />}
+                label="GitHub"
+              />
+
+              <SocialLink
+                href="https://www.youtube.com/channel/UCbFoVX02bxUI6_dSBTuM2Jg"
+                icon={<FaYoutube />}
+                label="YouTube"
+              />
+
+              <SocialLink
+                href="https://www.instagram.com/thealbabyte/"
+                icon={<FaInstagram />}
+                label="Instagram"
+              />
+
+            </div>
+
+          </div>
+
+          {/* STATS */}
+          <div className="mt-14 grid grid-cols-2 gap-y-8 sm:grid-cols-4">
+
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`flex flex-col border-white/10 pl-4 first:pl-0 sm:border-r ${
+                  index === stats.length - 1 ? "sm:border-r-0" : ""
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-blue-500">
+                    {stat.icon}
+                  </span>
+
+                  <strong className="text-3xl font-bold">
+                    {stat.number}
+                  </strong>
+                </div>
+
+                <span className="mt-2 text-sm text-gray-400">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+
+          </div>
+
+        </motion.div>
+
+        {/* RIGHT PROFILE IMAGE */}
+<motion.div
+  initial={{ opacity: 0, x: 50 }}
+  animate={{ opacity: 1, x: 0 }}
+  transition={{ duration: 1, delay: 0.2 }}
+  className="relative flex min-h-[540px] items-end justify-center"
+>
+  {/* BLUE GLOW */}
+  <div className="absolute bottom-10 h-[400px] w-[400px] rounded-full bg-blue-600/40 blur-[120px]" />
+
+  {/* TILTED GLASS FRAME */}
+  <div className="absolute bottom-10 h-[460px] w-[330px] rotate-[-9deg] rounded-[55px] border border-cyan-400/80 bg-gradient-to-br from-blue-500/50 to-blue-900/20 shadow-[0_0_70px_rgba(37,99,235,0.5)] md:h-[540px] md:w-[390px]" />
+
+  {/* TRANSPARENT PORTRAIT */}
+  <div className="relative z-10 h-[600px] w-full max-w-[560px]">
+  <Image
+    src="/aadarsh.png"
+    alt="Aadarsh Shukla"
+    fill
+    priority
+    sizes="(max-width: 768px) 100vw, 50vw"
+    className="object-contain object-bottom scale-123"
+  />
+</div>
+</motion.div>
+
+        {/* BOTTOM LIGHT */}
+        <div className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full bg-gradient-to-r from-transparent via-blue-500 to-transparent shadow-[0_0_20px_5px_rgba(37,99,235,0.3)]" />
+
+      </section>
+
+      {/* TECHNOLOGY BAR */}
+      <section
+        id="tech-stack"
+        className="border-b border-white/10 bg-[#06101f]/70 py-8"
+      >
+        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-center gap-4 px-6 lg:justify-between lg:px-12">
+
+          <h3 className="flex items-center gap-3 text-xl font-bold">
+            <Code2 className="text-blue-500" />
+            Tech I Work With
+          </h3>
+
+          {technologies.map((tech) => (
+            <div
+              key={tech.name}
+              className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-5 py-3 font-semibold text-gray-200 transition hover:-translate-y-1 hover:border-blue-500 hover:bg-blue-500/10"
+            >
+              <span className="text-xl text-blue-400">
+                {tech.icon}
+              </span>
+
+              {tech.name}
+            </div>
+          ))}
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      {/* ABOUT SECTION */}
+<section
+  id="about"
+  className="mx-auto max-w-8x1 px-6 py-20 lg:px-10"
+>
+  <div className="grid items-center gap-14 lg:grid-cols-2">
+
+    {/* LEFT CONTENT */}
+    <div>
+      <SectionHeading title="About Me" />
+
+      <p className="mt-8 text-lg leading-8 text-gray-300">
+  I'm Aadarsh Shukla, an AI/ML Engineer and Co-Founder & CTO at
+  CoreBase, former Data Scientist
+  at High Technologies Solutions, I have professional experience in Data Science
+  and building AI-powered applications and scalable software
+  products.
+</p>
+
+<p className="mt-5 text-lg leading-8 text-gray-400">
+  My technical interests include Machine Learning, Deep Learning,
+  NLP, Large Language Models, RAG systems and AI Agents.
+  I enjoy turning complex AI concepts into practical solutions
+  that solve real-world business problems.
+</p>
+
+      <a
+        href="#projects"
+        className="mt-8 inline-flex items-center gap-3 rounded-xl bg-blue-600 px-6 py-3 font-semibold transition hover:bg-blue-700"
+      >
+        Explore My Projects
+        <ArrowRight size={18} />
+      </a>
     </div>
+
+    {/* RIGHT CARDS */}
+    <div className="grid gap-5 sm:grid-cols-2">
+
+      <div className="rounded-3xl border border-blue-500/20 bg-blue-500/5 p-7 transition hover:-translate-y-2 hover:border-blue-500/50">
+        <Brain className="mb-5 text-blue-400" size={35} />
+        <h3 className="text-xl font-bold">
+          AI & Machine Learning
+        </h3>
+        <p className="mt-3 leading-7 text-gray-400">
+          Building intelligent systems using ML,
+          Deep Learning, LLMs and RAG.
+        </p>
+      </div>
+
+      <div className="rounded-3xl border border-blue-500/20 bg-blue-500/5 p-7 transition hover:-translate-y-2 hover:border-blue-500/50">
+        <Rocket className="mb-5 text-blue-400" size={35} />
+        <h3 className="text-xl font-bold">
+          Product Development
+        </h3>
+        <p className="mt-3 leading-7 text-gray-400">
+          Turning ideas into scalable software
+          products and applications.
+        </p>
+      </div>
+
+      <div className="rounded-3xl border border-blue-500/20 bg-blue-500/5 p-7 transition hover:-translate-y-2 hover:border-blue-500/50">
+        <Code2 className="mb-5 text-blue-400" size={35} />
+        <h3 className="text-xl font-bold">
+          Data Scientist
+        </h3>
+        <p className="mt-3 leading-7 text-gray-400">
+           Professional experience in data analysis, statistical
+    modeling, machine learning, predictive analytics
+    and extracting actionable insights from data.
+        </p>
+      </div>
+
+      <div className="rounded-3xl border border-blue-500/20 bg-blue-500/5 p-7 transition hover:-translate-y-2 hover:border-blue-500/50">
+        <Users className="mb-5 text-blue-400" size={35} />
+        <h3 className="text-xl font-bold">
+          Tech Content Creator
+        </h3>
+        <p className="mt-3 leading-7 text-gray-400">
+          Sharing technical knowledge and
+          educational content with learners.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{/* TECHNICAL SKILLS SECTION */}
+<section
+  id="skills"
+  className="mx-auto max-w-8xl px-6 py-24 lg:px-12"
+>
+  <div className="mb-14 text-center">
+    <p className="text-sm font-semibold uppercase tracking-[4px] text-blue-400">
+      My Expertise
+    </p>
+
+    <h2 className="mt-4 text-4xl font-extrabold md:text-5xl">
+      Technical{" "}
+      <span className="bg-gradient-to-r from-cyan-400 to-blue-600 bg-clip-text text-transparent">
+        Skills
+      </span>
+    </h2>
+
+    <p className="mx-auto mt-5 max-w-2xl leading-7 text-gray-400">
+      Technologies and tools I use to build intelligent applications,
+      machine learning solutions and scalable software products.
+    </p>
+  </div>
+
+  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+    <SkillCard
+      icon={<Code2 size={30} />}
+      title="Programming"
+      description="Programming languages and data manipulation."
+      skills={["Python", "SQL", "C"]}
+    />
+
+    <SkillCard
+      icon={<BrainCircuit size={30} />}
+      title="Machine Learning"
+      description="Building predictive models and intelligent systems."
+      skills={["Scikit-learn", "XGBoost", "Feature Engineering", "Model Evaluation"]}
+    />
+
+    <SkillCard
+      icon={<Database size={30} />}
+      title="Deep Learning"
+      description="Developing neural networks and deep learning models."
+      skills={["TensorFlow", "PyTorch", "CNN", "Neural Networks"]}
+    />
+
+    <SkillCard
+      icon={<Sparkles size={30} />}
+      title="Generative AI"
+      description="Building LLM-powered applications and AI agents."
+      skills={["LLMs", "RAG", "LangChain", "LangGraph", "AI Agents"]}
+    />
+
+    <SkillCard
+      icon={<BarChart3 size={30} />}
+      title="Data Analytics"
+      description="Analyzing data and extracting meaningful insights."
+      skills={["Pandas", "NumPy", "Power BI", "Excel", "Matplotlib"]}
+    />
+
+    <SkillCard
+      icon={<Wrench size={30} />}
+      title="Development & Tools"
+      description="Building and deploying modern applications."
+      skills={["Next.js", "Supabase", "FastAPI", "Git", "GitHub"]}
+    />
+
+  </div>
+</section>
+
+
+      {/* PROJECTS SECTION */}
+<section id="projects" className="relative py-24 px-6">
+  <div className="max-w-8xl mx-auto">
+
+    <SectionHeading
+      eyebrow="MY WORK"
+      title="Featured Projects"
+      description="Explore my work across Artificial Intelligence, Machine Learning and Generative AI."
+    />
+
+    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
+
+      {projects.map((project, index) => (
+        <motion.div
+          key={project.title}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: index * 0.1 }}
+          className="group rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-2 hover:border-cyan-400/40 hover:bg-white/[0.06]"
+        >
+
+          <div className="flex items-center justify-between mb-6">
+            <span className="text-xs text-cyan-400">
+              {project.category}
+            </span>
+
+            <FaGithub className="w-5 h-5 text-gray-400 group-hover:text-cyan-400" />
+          </div>
+
+          <h3 className="text-xl font-semibold text-white mb-3">
+            {project.title}
+          </h3>
+
+          <p className="text-sm leading-7 text-gray-400 min-h-[100px]">
+            {project.description}
+          </p>
+
+          <div className="flex flex-wrap gap-2 mt-5 mb-7">
+            {project.tech.map((tech) => (
+              <span
+                key={tech}
+                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-300"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-white"
+          >
+            View on GitHub
+            <ExternalLink className="w-4 h-4" />
+          </a>
+
+        </motion.div>
+      ))}
+
+    </div>
+  </div>
+</section>
+
+      {/* EXPERIENCE */}
+      <section
+        id="experience"
+        className="mx-auto max-w-8x2 px-6 py-24"
+      >
+        <SectionHeading title="Experience" />
+
+        <div className="mt-10 space-y-6">
+
+          <ExperienceCard
+            title="Co-Founder & CTO | AI/ML Engineer"
+            company="CoreBase Software Solutions LLP"
+            duration="April 2026 – Present"
+            description="Architected and developed a SaaS-based Business Operating System with integrated CRM capabilities.
+
+Developed CoreX AI, an AI-powered assistant capable of interacting with CRM data and executing business workflows.
+
+Implemented AI Agent workflows using LangChain and LangGraph.
+
+Integrated Google Gemini LLM APIs for intelligent conversational interactions.
+
+Designed multi-tenant application architecture and database integrations using Supabase.
+
+Built full-stack product features using Next.js, TypeScript and modern backend technologies.
+
+Worked on AI-powered lead management, intelligent search and workflow automation."
+          />
+
+          <ExperienceCard
+            title="Data Scientist with Gen AI"
+            company="High Technologies Solutions"
+            duration="Feb 2026 – Aug 2026"
+            description="Performed Exploratory Data Analysis (EDA) and data preprocessing on structured datasets using Python, Pandas and NumPy.
+
+Developed and evaluated Machine Learning models using Scikit-learn for predictive analytics and data-driven decision-making.
+
+Applied feature engineering, data cleaning and statistical techniques to improve data quality and model performance.
+
+Utilized SQL to extract, manipulate and analyze datasets for business insights.
+
+Created interactive dashboards and reports using Power BI and Excel to communicate analytical findings."
+          />
+
+          <ExperienceCard
+            title="Data Science Intern"
+            company="Oasis Infobyte"
+            duration="Dec 2025 – Jan 2026"
+            description="Worked on real-world Data Science assignments involving data preprocessing, analysis and visualization.
+
+Utilized Python libraries including Pandas, NumPy, Matplotlib and Seaborn for data manipulation and analysis.
+
+Implemented Machine Learning algorithms using Scikit-learn for predictive modeling.
+
+Conducted Exploratory Data Analysis (EDA) to discover meaningful patterns and relationships in datasets."
+          />
+
+          <ExperienceCard
+            title="Data Science Intern"
+            company="Cognifyz Technologies"
+            duration="Nov 2025 – Dec 2025"
+            description="Implemented data cleaning, preprocessing and feature engineering using Python, Pandas and NumPy.
+
+Developed Machine Learning models using Scikit-learn for predictive analytics and classification tasks.
+
+Applied data visualization techniques using Matplotlib and Seaborn to communicate analytical findings.
+
+Evaluated model performance using appropriate statistical and machine learning evaluation metrics.
+
+Completed practical data science tasks involving data analysis, visualization and model development."
+          />
+
+        </div>
+      </section>
+
+      {/* EDUCATION */}
+<section
+  id="education"
+  className="mx-auto max-w-7x2 px-6 py-24"
+>
+  <SectionHeading title="Education" />
+
+  <div className="mt-10 grid gap-6 md:grid-cols-2">
+
+    {/* MCA */}
+    <ExperienceCard
+      title="MCA – Artificial Intelligence & Machine Learning"
+      company="Manipal University Jaipur"
+      duration="Pursuing"
+      description="Pursuing MCA in Artificial Intelligence & Machine Learning with a strong focus on Python, Machine Learning, Deep Learning, Data Science, and AI technologies. Passionate about building intelligent systems, solving real-world problems, and continuously improving skills in software development and modern AI tools."
+    />
+
+    {/* B.Sc */}
+    <ExperienceCard
+      title="B.Sc – Bachelor of Science"
+      company="Dr. Ram Manohar Lohia Avadh University"
+      duration="2023 – 2026"
+      description="Completed graduation in Biology from Dr. Ram Manohar Lohia Avadh University. Alongside academics, independently learned data analytics and data science through structured courses, projects, and continuous practice. Experience includes data cleaning, EDA, dashboard creation, and building basic ML models."
+    />
+
+    {/* 12th */}
+    <ExperienceCard
+      title="Intermediate – Class 12th (PCB)"
+      company="Saraswati Vidya Mandir Inter College, Akbarpur"
+      duration="2022"
+      description="Completed Intermediate education with Physics, Chemistry, and Biology (PCB). Developed a strong foundation in scientific concepts, analytical thinking, and problem-solving."
+    />
+
+    {/* 10th */}
+    <ExperienceCard
+      title="High School – Class 10th"
+      company="Saraswati Vidya Mandir Inter College, Akbarpur"
+      duration="2020"
+      description="Completed secondary education, building a strong academic foundation across core subjects and developing discipline, curiosity, and learning skills."
+    />
+
+  </div>
+</section>
+
+      {/* CONTACT */}
+      <section
+        id="contact"
+        className="mx-auto max-w-7xl px-6 py-24"
+      >
+        <div className="rounded-[35px] border border-blue-500/30 bg-gradient-to-br from-blue-900/30 to-[#06101f] p-10 text-center md:p-16">
+
+          <h2 className="text-4xl font-bold md:text-5xl">
+            Let's Build Something
+            <span className="block text-blue-400">
+              Amazing Together.
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-2xl text-gray-400">
+            Have a project, opportunity or collaboration in mind?
+            Let's connect and build something meaningful.
+          </p>
+
+          <a
+            href="https://www.linkedin.com/in/aadarsh-shukla-803147370/"
+            target="_blank"
+            rel="noreferrer"
+            className="mt-8 inline-flex items-center gap-3 rounded-xl bg-blue-600 px-8 py-4 font-bold transition hover:bg-blue-700"
+          >
+            Let's Connect
+            <ArrowRight size={19} />
+          </a>
+
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-white/10 py-8 text-center text-sm text-gray-500">
+        © 2026 Aadarsh Shukla. All Rights Reserved.
+      </footer>
+
+    </main>
+  );
+}
+
+/* SOCIAL LINK */
+function SocialLink({
+  href,
+  icon,
+  label,
+}: {
+  href: string;
+  icon: ReactNode;
+  label: string;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      title={label}
+      className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-xl transition hover:-translate-y-1 hover:border-blue-400 hover:bg-blue-500/20 hover:text-blue-400"
+    >
+      {icon}
+    </a>
+  );
+}
+
+/* SECTION HEADING */
+function SectionHeading({ title }: { title: string }) {
+  return (
+    <h2 className="text-4xl font-extrabold md:text-5xl">
+      {title}
+      <span className="text-blue-500">.</span>
+    </h2>
+  );
+}
+
+/* PROJECT CARD */
+function ProjectCard({
+  icon,
+  title,
+  description,
+  tech,
+}: {
+  icon: ReactNode;
+  title: string;
+  description: string;
+  tech: string;
+}) {
+  return (
+    <div className="group rounded-3xl border border-white/10 bg-white/[0.03] p-7 transition duration-300 hover:-translate-y-2 hover:border-blue-500/50 hover:bg-blue-500/[0.05]">
+
+      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/15 text-blue-400">
+        {icon}
+      </div>
+
+      <h3 className="text-xl font-bold">
+        {title}
+      </h3>
+
+      <p className="mt-4 leading-7 text-gray-400">
+        {description}
+      </p>
+
+      <p className="mt-6 text-sm font-semibold text-blue-400">
+        {tech}
+      </p>
+
+    </div>
+  );
+}
+
+/* EXPERIENCE CARD */
+function ExperienceCard({
+  title,
+  company,
+  duration,
+  description,
+}: {
+  title: string;
+  company: string;
+  duration: string;
+  description: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition hover:border-blue-500/40">
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+
+        <h3 className="text-xl font-bold">
+          {title}
+        </h3>
+
+        <span className="rounded-full bg-blue-500/10 px-4 py-2 text-sm text-blue-400">
+          {duration}
+        </span>
+
+      </div>
+
+      <p className="mt-2 font-semibold text-gray-300">
+        {company}
+      </p>
+
+      <p className="mt-4 leading-7 text-gray-400">
+        {description}
+      </p>
+
+    </div>
+  );
+}
+
+/* SKILL CARD */
+function SkillCard({
+  icon,
+  title,
+  description,
+  skills,
+}: {
+  icon: ReactNode;
+  title: string;
+  description: string;
+  skills: string[];
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.5 }}
+      className="group rounded-3xl border border-blue-500/20 bg-[#071326]/80 p-7 transition duration-300 hover:-translate-y-2 hover:border-blue-400/60 hover:bg-blue-500/5 hover:shadow-[0_0_35px_rgba(37,99,235,0.12)]"
+    >
+      <div className="mb-6 inline-flex rounded-2xl border border-blue-500/20 bg-blue-500/10 p-4 text-blue-400 transition group-hover:bg-blue-500 group-hover:text-white">
+        {icon}
+      </div>
+
+      <h3 className="text-xl font-bold text-white">
+        {title}
+      </h3>
+
+      <p className="mt-3 min-h-12 text-sm leading-6 text-gray-400">
+        {description}
+      </p>
+
+      <div className="mt-6 flex flex-wrap gap-2">
+        {skills.map((skill) => (
+          <span
+            key={skill}
+            className="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-gray-300 transition hover:border-blue-400/50 hover:text-blue-300"
+          >
+            {skill}
+          </span>
+        ))}
+      </div>
+    </motion.div>
   );
 }
