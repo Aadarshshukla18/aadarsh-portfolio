@@ -310,27 +310,27 @@ const navItems = [
     {/* STATS */}
     <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-7 sm:mt-14 sm:grid-cols-4 sm:gap-y-8">
       {stats.map((stat, index) => (
-        <div
-          key={stat.label}
-          className={`flex flex-col border-white/10 pl-3 first:pl-0 sm:border-r sm:pl-4 ${
-            index === stats.length - 1 ? "sm:border-r-0" : ""
-          }`}
-        >
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="text-blue-500">
-              {stat.icon}
-            </span>
+  <div
+    key={stat.label}
+    className="flex min-w-0 flex-col items-start justify-start"
+  >
+    {/* ICON + NUMBER */}
+    <div className="mb-2 flex items-center gap-3">
+      <span className="shrink-0 text-blue-500">
+        {stat.icon}
+      </span>
 
-            <strong className="text-2xl font-bold sm:text-3xl">
-              {stat.number}
-            </strong>
-          </div>
+      <strong className="text-2xl font-bold text-white sm:text-3xl">
+        {stat.number}
+      </strong>
+    </div>
 
-          <span className="mt-2 text-xs text-gray-400 sm:text-sm">
-            {stat.label}
-          </span>
-        </div>
-      ))}
+    {/* LABEL */}
+    <span className="text-xs leading-5 text-gray-400 sm:text-sm">
+      {stat.label}
+    </span>
+  </div>
+))}
     </div>
   </motion.div> 
 
