@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Aadarsh Shukla",
   description:
-    "Official portfolio of Aadarsh Shukla, AI/ML Engineer and Co-Founder & CTO at CoreBase. Explore AI projects, skills, experience and achievements.",
+    "Official portfolio of Aadarsh Shukla, AI/ML Engineer and Co-Founder at CoreBase. Explore AI projects, skills, experience and achievements.",
   applicationName: "Aadarsh Shukla Portfolio",
   keywords: [
     "Aadarsh Shukla",

@@ -32,62 +32,65 @@ import {
 } from "react-icons/fa";
 
 const technologies = [
-  { name: "Python", icon: "🐍" },
-  { name: "ML / DL", icon: "🧠" },
+  { name: "Python, SQL", icon: "🐍" },
+  { name: "HTML, CSS, TypeScript", icon: "▲" },
+  { name: "ML / DL, NLP", icon: "🧠" },
   { name: "LLMs & RAG", icon: "◈" },
   { name: "Next.js", icon: "▲" },
-  { name: "LangGraph", icon: "⌘" },
-  { name: "Supabase", icon: "⚡" },
-  { name: "+ More", icon: "+" },
+  { name: "LangGraph, TensorFlow", icon: "⌘" },
+  { name: "Supabase, FastAPI", icon: "⚡" },
+  { name: "Data Visualization", icon: "⌘" },
+  { name: "Gen AI, AI Agents", icon: "⚡" },
+  { name: "More", icon: "+" },
 ];
 
 const stats = [
   { icon: <Rocket />, number: "8+", label: "Projects" },
   { icon: <BriefcaseBusiness />, number: "2+", label: "Jobs" },
-  { icon: <Code2 />, number: "2+", label: "Product (CoreBase, CoreX AI)" },
+  { icon: <Code2 />, number: "2+", label: "Product (CoreBase,AlbaByte AI)" },
   { icon: <Users />, number: "1L+", label: "Content Views" },
 ];
 const projects = [
   {
-    title: "CoreX AI",
+    title: "AlbaByte AI",
     category: "Generative AI",
-    description: "An AI-powered assistant built using LLMs and agent-based workflows.",
-    tech: ["Python", "LangChain", "LLMs", "AI Agents"],
-    github: "https://github.com/Aadarshshukla18/CoreX-AI-",
+    description: "Developed AlbaByte, an AI-powered assistant designed for everyone. Built using Next.js, React.js, TypeScript, and Capacitor, with Supabase for backend infrastructure. Integrated multiple LLMs and AI capabilities using LangChain and LangGraph to provide intelligent assistance for learning, coding, research, content generation, and productivity across web and mobile platforms.",
+    tech: ["Python","Next.js","TypeScript","Multi-Model Routing","LangChain", "LLMs", "AI Agents"],
+    github: "https://github.com/Aadarshshukla18/AlbaByte_AI",
   },
   {
     title: "Movie Entity Extraction",
     category: "NLP",
-    description: "An LLM-powered application for extracting entities from movie-related text.",
-    tech: ["Python", "LangChain", "Mistral"],
+    description: "An AI-powered Movie Entity Extraction system using LangChain and Mistral LLM to identify and extract structured information from unstructured movie-related text. The system extracts entities such as movie titles, actors, directors, characters, and other relevant information using Large Language Models.",
+    tech: ["Python","LLM","Generative AI","Entity Extraction", "LangChain", "Mistral LLM"],
     github: "https://github.com/Aadarshshukla18/movie-entity-extraction-llm",
   },
   {
     title: "AI Resume Screening System",
     category: "Machine Learning",
-    description: "An intelligent resume screening system using semantic similarity and machine learning.",
-    tech: ["Python", "Sentence-BERT", "XGBoost", "Streamlit"],
+    description: "An AI-powered Resume Screening System using Python, Sentence-BERT, and XGBoost to automate candidate evaluation and resume matching. The system analyzes resume content, extracts relevant information, evaluates candidate profiles, and ranks applicants based on their relevance to job descriptions.",
+    tech: ["Python","Pandas","Machine Learning","Scikit-learn", "Sentence-BERT", "XGBoost", "Streamlit"],
     github: "https://github.com/Aadarshshukla18/AI-Resume-Screening-System",
   },
   {
     title: "Breast Cancer Classification",
     category: "ML & Deep Learning",
-    description: "A classification project using machine learning and deep learning techniques.",
-    tech: ["Python", "Scikit-learn", "Deep Learning"],
+    description: "A Machine Learning model to classify breast cancer tumors as benign or malignant using medical diagnostic features. Implemented data preprocessing, exploratory data analysis, feature selection, and classification algorithms to build and evaluate a predictive model.",
+    tech: ["Python","Numpy","Pandas","Matplotlib","Seaborn", "Scikit-learn", "Deep Learning"],
     github: "https://github.com/Aadarshshukla18/Breast-Cancer-Classification-Project-using-ML-and-DL",
   },
   {
     title: "Real-Time Face Recognition",
     category: "Computer Vision",
-    description: "A real-time face recognition application using computer vision.",
-    tech: ["Python", "OpenCV"],
+    description: "Developed a Real-Time Face Recognition System using Python and Computer Vision techniques to detect and recognize human faces through a live camera feed. Implemented face detection and recognition functionality to identify individuals in real time using image processing and facial feature analysis.",
+    tech: ["Python","NumPy","Face Detection","Machine Learning", "OpenCV","Computer Vision"],
     github: "https://github.com/Aadarshshukla18/Real-Time_Face_Recognition_System",
   },
   {
     title: "Email Spam Detection",
     category: "Machine Learning",
-    description: "A machine learning project to classify emails as spam or legitimate.",
-    tech: ["Python", "NLP", "Machine Learning"],
+    description: "A Machine Learning-based Email Spam Detection System using Python and NLP techniques to automatically classify emails as spam or legitimate (ham). Implemented text preprocessing, feature extraction, and classification algorithms to identify unwanted emails and improve email filtering accuracy.",
+    tech: ["Python","NumPy","Pandas","Matplotlib", "NLP","Scikit-learn","TF-IDF Vectorization", "Machine Learning"],
     github: "https://github.com/Aadarshshukla18/Email-Spam-Detection-with-machine-learning",
   },
 ];
@@ -379,7 +382,7 @@ const navItems = [
     </h3>
 
     {/* Technology Cards */}
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-6 lg:flex lg:flex-wrap lg:justify-between lg:gap-4">
+    <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
 
       {technologies.map((tech) => (
         <div
@@ -414,7 +417,7 @@ className={`flex min-h-[65px] items-center justify-center gap-2 rounded-xl borde
       <SectionHeading title="About Me" />
 
       <p className="mt-8 text-lg leading-8 text-gray-300">
-  I'm Aadarsh Shukla, an AI/ML Engineer and Co-Founder & CTO at
+  I'm Aadarsh Shukla, an AI/ML Engineer and Co-Founder at
   CoreBase, former Data Scientist
   at High Technologies Solutions, I have professional experience in Data Science
   and building AI-powered applications and scalable software
@@ -446,8 +449,7 @@ className={`flex min-h-[65px] items-center justify-center gap-2 rounded-xl borde
           AI & Machine Learning
         </h3>
         <p className="mt-3 leading-7 text-gray-400">
-          Building intelligent systems using ML,
-          Deep Learning, LLMs and RAG.
+          Engineering intelligent solutions using Machine Learning, Deep Learning, neural networks, and modern AI technologies.
         </p>
       </div>
 
@@ -457,8 +459,7 @@ className={`flex min-h-[65px] items-center justify-center gap-2 rounded-xl borde
           Product Development
         </h3>
         <p className="mt-3 leading-7 text-gray-400">
-          Turning ideas into scalable software
-          products and applications.
+          Building end-to-end software products, transforming ideas into scalable applications with a focus on functionality and user experience. 
         </p>
       </div>
 
@@ -480,8 +481,7 @@ className={`flex min-h-[65px] items-center justify-center gap-2 rounded-xl borde
           Tech Content Creator
         </h3>
         <p className="mt-3 leading-7 text-gray-400">
-          Sharing technical knowledge and
-          educational content with learners.
+          Simplifying complex concepts in AI, Machine Learning, and programming through practical tutorials and educational content.
         </p>
       </div>
 
@@ -517,42 +517,42 @@ className={`flex min-h-[65px] items-center justify-center gap-2 rounded-xl borde
     <SkillCard
       icon={<Code2 size={30} />}
       title="Programming"
-      description="Programming languages and data manipulation."
-      skills={["Python", "SQL", "C"]}
+      description="Writing clean, efficient code and working with data structures, databases, and modern programming technologies."
+      skills={["Python", "SQL","TypeScript"]}
     />
 
     <SkillCard
   icon={<Brain size={30} />}
   title="Machine Learning"
-  description="Building predictive models and intelligent systems."
+  description="Building predictive models using supervised and unsupervised learning, feature engineering, and model optimization."
   skills={["Scikit-learn", "XGBoost", "Feature Engineering", "Model Evaluation"]}
 />
 
     <SkillCard
       icon={<Database size={30} />}
       title="Deep Learning"
-      description="Developing neural networks and deep learning models."
+      description="Developing neural network architectures for complex learning tasks, including computer vision and deep learning applications."
       skills={["TensorFlow", "PyTorch", "CNN", "Neural Networks"]}
     />
 
     <SkillCard
       icon={<Sparkles size={30} />}
       title="Generative AI"
-      description="Building LLM-powered applications and AI agents."
+      description="Building intelligent AI applications using LLMs, RAG pipelines, LangChain, LangGraph, and autonomous AI agents."
       skills={["LLMs", "RAG", "LangChain", "LangGraph", "AI Agents"]}
     />
 
     <SkillCard
       icon={<BarChart3 size={30} />}
       title="Data Analytics"
-      description="Analyzing data and extracting meaningful insights."
+      description="Transforming raw data into actionable insights through data analysis, visualization, reporting, and business intelligence."
       skills={["Pandas", "NumPy", "Power BI", "Excel", "Matplotlib"]}
     />
 
     <SkillCard
       icon={<Wrench size={30} />}
       title="Development & Tools"
-      description="Building and deploying modern applications."
+      description="Developing and deploying scalable applications using modern frameworks, APIs, databases, and cloud technologies."
       skills={["Next.js", "Supabase", "FastAPI", "Git", "GitHub"]}
     />
 
@@ -636,7 +636,7 @@ className={`flex min-h-[65px] items-center justify-center gap-2 rounded-xl borde
         <div className="mt-10 space-y-6">
 
           <ExperienceCard
-            title="Co-Founder & CTO | AI/ML Engineer"
+            title="Co-Founder | AI/ML Engineer"
             company="CoreBase Software Solutions LLP"
             duration="April 2026 – Present"
             description="Architected and developed a SaaS-based Business Operating System with integrated CRM capabilities.
