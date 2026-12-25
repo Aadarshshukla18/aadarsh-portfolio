@@ -47,7 +47,7 @@ const technologies = [
 const stats = [
   { icon: <Rocket />, number: "8+", label: "Projects" },
   { icon: <BriefcaseBusiness />, number: "2+", label: "Jobs" },
-  { icon: <Code2 />, number: "2+", label: "Product (CoreBase, AlbaByte)" },
+  { icon: <Code2 />, number: "2+", label: "Product (CoreBase,AlbaByte)" },
   { icon: <Users />, number: "1L+", label: "Content Views" },
 ];
 const projects = [
