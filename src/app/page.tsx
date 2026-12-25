@@ -37,7 +37,7 @@ const technologies = [
   { name: "ML / DL, NLP", icon: "🧠" },
   { name: "LLMs & RAG", icon: "◈" },
   { name: "Next.js", icon: "▲" },
-  { name: "LangGraph, TensorFlow", icon: "⌘" },
+  { name: "LangGraph, TensorFlow, MLOps", icon: "⌘" },
   { name: "Supabase, FastAPI", icon: "⚡" },
   { name: "Data Visualization", icon: "⌘" },
   { name: "Gen AI, AI Agents", icon: "⚡" },
@@ -47,7 +47,7 @@ const technologies = [
 const stats = [
   { icon: <Rocket />, number: "8+", label: "Projects" },
   { icon: <BriefcaseBusiness />, number: "2+", label: "Jobs" },
-  { icon: <Code2 />, number: "2+", label: "Product (CoreBase,AlbaByte)" },
+  { icon: <Code2 />, number: "2+", label: "Product (CoreBase, AlbaByte)" },
   { icon: <Users />, number: "1L+", label: "Content Views" },
 ];
 const projects = [
